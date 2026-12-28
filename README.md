@@ -1,56 +1,83 @@
-# SmartFlashcard - Ứng dụng học từ vựng tiếng Anh bằng Flashcard
+# SmartFlashcard — Ứng dụng Android học từ vựng tiếng Anh bằng Flashcard
 
-## 1. Giới thiệu ứng dụng
-**SmartFlashcard** là ứng dụng Android Native hỗ trợ học và ghi nhớ từ vựng tiếng Anh theo phương pháp thẻ ghi nhớ (Flashcard). Ứng dụng được thiết kế hoàn toàn bằng tiếng Việt với giao diện hiện đại, trực quan, hoạt động ngoại tuyến (offline) và tự động lưu trữ tiến độ học tập trên thiết bị.
+> **Học phần:** Phát triển ứng dụng trên thiết bị di động (Android) · Mã học phần `TEE0419`  
+> **Hình thức:** Bài tập số 2 — Vibe coding ứng dụng Android với Google AI Studio  
+> **Nhật ký quá trình thực hiện:** Xem chi tiết kèm ảnh minh họa tại [nhatky.md](nhatky.md)
 
-Bài tập môn học: **Phát triển ứng dụng trên thiết bị di động (Android) - Mã học phần TEE0419**.
+---
+
+## 1. Giới thiệu ứng dụng & Ý tưởng
+
+**SmartFlashcard** là ứng dụng Android Native hỗ trợ sinh viên học và ghi nhớ từ vựng tiếng Anh theo phương pháp thẻ ghi nhớ (**Flashcard**). Ứng dụng được xây dựng hoàn toàn bằng **tiếng Việt** với giao diện Material Design 3 hiện đại, chữ to rõ dễ đọc, hoạt động **100% offline** và tự động lưu trữ tiến độ học tập ngay trên thiết bị.
+
+### Ảnh minh họa ứng dụng chạy thực tế
+<img src="images/05-app-chay-tren-dien-thoai.png" width="750" alt="Ứng dụng SmartFlashcard chạy thực tế trên máy ảo Android">
 
 ---
 
 ## 2. Các tính năng chính
-- **Kho từ vựng mẫu phong phú:** Tự động khởi tạo sẵn 15 từ vựng tiếng Anh ở lần chạy đầu tiên, chia đều thành 3 chủ đề: **Giao tiếp**, **Công nghệ**, **Đời sống**.
-- **Hiệu ứng lật thẻ 3D mượt mà:** Chạm vào thẻ để lật xem giữa mặt trước (chủ đề, từ tiếng Anh, phiên âm IPA) và mặt sau (nghĩa tiếng Việt, câu ví dụ minh họa Anh - Việt).
-- **Lọc và theo dõi tiến độ thông minh:**
-  - Lọc thẻ theo chủ đề (`Tất cả`, `Giao tiếp`, `Công nghệ`, `Đời sống`).
-  - Công tắc **"Chỉ hiện chưa thuộc"** giúp tập trung ôn tập các từ chưa nhớ.
-  - Thanh tiến độ hiển thị trực quan số thẻ hiện tại và tổng số từ đã thuộc.
+
+- **Kho 15 từ vựng mẫu khởi tạo sẵn:** Tự động nạp sẵn 15 từ vựng tiếng Anh chất lượng ở lần mở đầu tiên, phân chia đều 3 chủ đề: **Giao tiếp**, **Công nghệ**, **Đời sống**.
+- **Hiệu ứng lật thẻ 3D mượt mà:** Chạm vào thẻ để lật 3D giữa:
+  - *Mặt trước:* Nhãn chủ đề, trạng thái học, từ tiếng Anh cỡ chữ lớn nổi bật, phiên âm IPA.
+  - *Mặt sau:* Nghĩa tiếng Việt rõ ràng và câu ví dụ song ngữ Anh – Việt.
+- **Lọc và theo dõi tiến độ học tập:**
+  - Lọc nhanh theo chủ đề (`Tất cả`, `Giao tiếp`, `Công nghệ`, `Đời sống`) bằng `ChipGroup`.
+  - Công tắc **"Chỉ hiện chưa thuộc"** (`MaterialSwitch`) giúp tập trung ôn tập các từ chưa nhớ, có giao diện thông báo thân thiện khi đã thuộc hết.
+  - Thanh tiến độ (`ProgressBar`) hiển thị trực quan số thẻ hiện tại và tổng số từ đã thuộc (`Đã thuộc: X/15`).
 - **Điều khiển học tập linh hoạt:** Chuyển thẻ **Trước / Tiếp**, **Trộn thẻ (Shuffle)** ngẫu nhiên, và đánh dấu **Đã thuộc / Ôn lại**.
-- **Quản lý từ vựng (CRUD):** Xem toàn bộ danh sách từ vựng, thêm từ vựng mới, chỉnh sửa nội dung từ vựng và xóa từ vựng kèm hộp thoại xác nhận.
-- **Thông tin tác giả:** Xem nhanh thông tin sinh viên thực hiện ngay trên thanh công cụ ứng dụng.
+- **Quản lý từ vựng đầy đủ (CRUD):** Màn hình riêng (`ManageCardsActivity`) cho phép xem danh sách bằng `RecyclerView`, **Thêm** từ mới, **Sửa** từ có sẵn và **Xóa** kèm hộp thoại xác nhận; lưu trữ bền vững bằng `SharedPreferences` + JSON.
+- **Thông tin tác giả:** Hộp thoại trực quan ngay trên thanh công cụ hiển thị thông tin ứng dụng và sinh viên thực hiện.
 
 ---
 
-## 3. Công nghệ sử dụng
-- **Ngôn ngữ lập trình:** Kotlin (JVM Target 17)
-- **Giao diện:** XML Layouts + ViewBinding + Material Components (`com.google.android.material:material:1.12.0`)
-- **Hiệu ứng:** `ObjectAnimator` kết hợp thuộc tính `rotationY` và `cameraDistance`
-- **Lưu trữ dữ liệu offline:** `SharedPreferences` kết hợp `org.json.JSONArray` và `org.json.JSONObject` (thuộc Android SDK chuẩn, không cần kết nối mạng)
-- **Cấu hình Gradle & SDK:**
-  - Gradle `8.6`, Android Gradle Plugin (AGP) `8.4.1`, Kotlin `1.9.24`
-  - `compileSdk = 34`, `targetSdk = 34`, `minSdk = 24`
+## 3. Công nghệ & Kiến trúc sử dụng
+
+| Thành phần | Công nghệ / Phiên bản |
+| :--- | :--- |
+| **Ngôn ngữ lập trình** | Kotlin `1.9.24` (JVM Target 17) |
+| **Giao diện (UI)** | Android XML Layouts + ViewBinding + Material Components `1.12.0` |
+| **Hiệu ứng lật thẻ** | `ObjectAnimator` xoay trục `rotationY` kết hợp `cameraDistance` |
+| **Lưu trữ offline** | `SharedPreferences` + `org.json` (`JSONArray`, `JSONObject`) |
+| **Cấu hình Gradle & SDK** | Gradle `8.6`, AGP `8.4.1`, `compileSdk = 34`, `targetSdk = 34`, `minSdk = 24` |
 
 ---
 
-## 4. Hướng dẫn mở dự án & xuất file APK trên Android Studio
+## 4. Cấu trúc thư mục repository
 
-### Bước 1: Mở dự án
-1. Khởi động **Android Studio** (khuyên dùng phiên bản Jellyfish hoặc mới hơn).
-2. Chọn **File > Open...** và trỏ đến thư mục gốc `SmartFlashcard/`.
-3. Chờ Android Studio tự động đồng bộ Gradle (**Gradle Sync**). Đảm bảo máy có kết nối Internet ở lần đồng bộ đầu tiên để tải các thư viện AndroidX/Material.
-
-### Bước 2: Chạy thử trên máy ảo hoặc thiết bị thật
-1. Kết nối điện thoại Android (đã bật **USB Debugging**) hoặc khởi tạo một máy ảo AVD (Android API 24 trở lên).
-2. Nhấn nút **Run (Shift + F10)** trên thanh công cụ để cài đặt và chạy ứng dụng.
-
-### Bước 3: Xuất file APK cài đặt
-1. Trên thanh menu của Android Studio, chọn **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
-2. Sau khi quá trình build hoàn tất, nhấn vào liên kết **locate** ở thông báo góc dưới bên phải (hoặc truy cập đường dẫn `app/build/outputs/apk/debug/app-debug.apk`).
-3. Sao chép file `app-debug.apk` sang điện thoại Android để cài đặt trực tiếp.
+```text
+smart-flashcard-K235480106078/
+├── app/                              # Mã nguồn Android (Kotlin, XML layouts, drawables, values, menu)
+├── gradle/wrapper/                   # Cấu hình Gradle Wrapper (Gradle 8.6)
+├── build.gradle.kts                  # Cấu hình Gradle cấp Project
+├── settings.gradle.kts               # Khai báo module dự án
+├── gradle.properties                 # Thuộc tính Gradle & AndroidX
+├── README.md                         # Giới thiệu dự án, hướng dẫn build & thông tin tác giả
+├── nhatky.md                         # Nhật ký quá trình vibe coding chi tiết kèm ảnh minh họa
+└── images/                           # Thư mục ảnh chụp màn hình các bước thực hiện (01 → 05)
+```
 
 ---
 
-## 5. Thông tin tác giả
-- **Sinh viên thực hiện:** Vũ Thị Ánh Tuyết
-- **MSSV:** K235480106078
-- **Lớp:** 59KTP
-- **Học phần:** Phát triển ứng dụng trên thiết bị di động (Android) - Mã học phần TEE0419
+## 5. Hướng dẫn mở dự án, chạy thử & biên dịch APK bằng Android Studio
+
+1. **Clone mã nguồn từ GitHub:**
+   ```bash
+   git clone https://github.com/vutuyet04/smart-flashcard-K235480106078.git
+   ```
+   Hoặc mở **Android Studio** → chọn **Clone Repository** và dán URL `https://github.com/vutuyet04/smart-flashcard-K235480106078.git`.
+2. **Đồng bộ Gradle:** Chọn **Gradle JVM 21** (hoặc 17) nếu Android Studio yêu cầu, sau đó chờ quá trình **Gradle Sync** hoàn tất.
+3. **Biên dịch file APK:** Chọn menu **`Build` → `Generate App Bundles or APKs` → `Generate APKs`** (hoặc `Build Bundle(s) / APK(s)` → `Build APK(s)`). File đầu ra nằm tại `app/build/outputs/apk/debug/app-debug.apk`.
+4. **Chạy thử ứng dụng:** Kết nối điện thoại Android thật (bật *USB Debugging*) hoặc chọn máy ảo Android Emulator → nhấn **Run (`Shift + F10`)**.
+
+---
+
+## 6. Thông tin tác giả
+
+| Mục | Thông tin |
+| :--- | :--- |
+| **Họ và tên** | Vũ Thị Ánh Tuyết |
+| **Mã số sinh viên** | `K235480106078` |
+| **Lớp** | `59KTP` |
+| **Học phần** | Phát triển ứng dụng trên thiết bị di động (Android) — Mã `TEE0419` |
+| **Repository GitHub** | https://github.com/vutuyet04/smart-flashcard-K235480106078 |
