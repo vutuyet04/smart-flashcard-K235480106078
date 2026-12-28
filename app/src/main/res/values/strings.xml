@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmartFlashcard</string>
+    <string name="manage_cards_title">Quản lý từ vựng</string>
+
+    <!-- Menu -->
+    <string name="menu_manage_cards">Quản lý từ vựng</string>
+    <string name="menu_author_info">Thông tin tác giả</string>
+
+    <!-- Bộ lọc -->
+    <string name="topic_all">Tất cả</string>
+    <string name="topic_communication">Giao tiếp</string>
+    <string name="topic_technology">Công nghệ</string>
+    <string name="topic_life">Đời sống</string>
+    <string name="switch_only_unmastered">Chỉ hiện chưa thuộc</string>
+
+    <!-- Tiến độ & Trạng thái -->
+    <string name="progress_card_format">Thẻ %1$d/%2$d</string>
+    <string name="progress_card_empty">Thẻ 0/0</string>
+    <string name="progress_mastered_format">Đã thuộc: %1$d/%2$d</string>
+    <string name="status_mastered">Đã thuộc</string>
+    <string name="status_unmastered">Chưa thuộc</string>
+
+    <!-- Flashcard -->
+    <string name="tap_to_flip">Chạm để lật xem nghĩa</string>
+    <string name="tap_to_flip_back">Chạm để quay lại mặt trước</string>
+    <string name="label_meaning">Nghĩa tiếng Việt</string>
+    <string name="label_example">Ví dụ minh họa</string>
+
+    <!-- Nút điều khiển -->
+    <string name="btn_previous">Trước</string>
+    <string name="btn_next">Tiếp</string>
+    <string name="btn_shuffle">Trộn thẻ</string>
+    <string name="btn_mark_mastered">Đã thuộc</string>
+    <string name="btn_mark_review">Ôn lại</string>
+
+    <!-- Trạng thái rỗng -->
+    <string name="empty_filtered_title">Không có thẻ nào phù hợp</string>
+    <string name="empty_filtered_desc">Bạn đã thuộc hết các từ ở bộ lọc này hoặc chưa có từ vựng nào. Hãy tắt bộ lọc hoặc thêm từ mới nhé!</string>
+    <string name="empty_manage_list">Chưa có từ vựng nào. Nhấn nút + để thêm từ mới.</string>
+
+    <!-- Quản lý từ vựng / Dialog -->
+    <string name="dialog_add_title">Thêm từ vựng mới</string>
+    <string name="dialog_edit_title">Chỉnh sửa từ vựng</string>
+    <string name="hint_english_word">Từ tiếng Anh (*)</string>
+    <string name="hint_phonetic">Phiên âm IPA (vd: /həˈləʊ/)</string>
+    <string name="hint_meaning_vi">Nghĩa tiếng Việt (*)</string>
+    <string name="hint_example">Câu ví dụ (Anh - Việt)</string>
+    <string name="label_choose_topic">Chủ đề</string>
+    <string name="btn_save">Lưu</string>
+    <string name="btn_cancel">Hủy</string>
+    <string name="btn_edit">Sửa</string>
+    <string name="btn_delete">Xóa</string>
+    <string name="btn_close">Đóng</string>
+
+    <string name="error_empty_english">Vui lòng nhập từ tiếng Anh</string>
+    <string name="error_empty_meaning">Vui lòng nhập nghĩa tiếng Việt</string>
+    <string name="msg_card_added">Đã thêm từ vựng mới</string>
+    <string name="msg_card_updated">Đã cập nhật từ vựng</string>
+    <string name="msg_card_deleted">Đã xóa từ vựng</string>
+    <string name="msg_shuffled">Đã xáo trộn thứ tự thẻ</string>
+
+    <string name="dialog_delete_title">Xác nhận xóa</string>
+    <string name="dialog_delete_message">Bạn có chắc chắn muốn xóa từ \"%1$s\" khỏi danh sách không?</string>
+
+    <!-- Thông tin tác giả -->
+    <string name="author_dialog_title">Thông tin tác giả</string>
+    <string name="author_app_name">SmartFlashcard</string>
+    <string name="author_app_subtitle">Ứng dụng học từ vựng tiếng Anh thông minh</string>
+    <string name="author_name_label">Sinh viên thực hiện:</string>
+    <string name="author_name_value">Vũ Thị Ánh Tuyết</string>
+    <string name="author_id_label">MSSV:</string>
+    <string name="author_id_value">K235480106078</string>
+    <string name="author_class_label">Lớp:</string>
+    <string name="author_class_value">59KTP</string>
+    <string name="author_course_label">Học phần:</string>
+    <string name="author_course_value">Phát triển ứng dụng trên thiết bị di động (Android) - TEE0419</string>
+</resources>
